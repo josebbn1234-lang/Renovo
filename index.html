@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Renovo Automóveis</title>
-<meta name="description" content="Renovo Automóveis: compre, venda ou troque seu carro. Atendimento direto pelo WhatsApp.">
-<meta name="theme-color" content="#1C1C1C">
+<meta name="description" content="Renovo Automóveis: compra, venda ou troque seu carro. Atendimento direto pelo WhatsApp.">
+<meta name="theme-color" content="#A00E17">
 <meta property="og:title" content="Renovo Automóveis">
-<meta property="og:description" content="Compre, venda ou troque seu carro. Atendimento direto pelo WhatsApp.">
+<meta property="og:description" content="Compra, venda ou troque seu carro. Atendimento direto pelo WhatsApp.">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="assets/logo-renovo.webp?v=2" as="image" type="image/webp">
@@ -16,19 +16,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&display=swap">
 <style>
-/* ===== Identidade Renovo: grafite, vermelho e prata ===== */
+/* ===== Identidade Renovo: preto com vermelho e branco ===== */
 :root{
-  --graphite:#1c1c1c;--panel:#252525;--field:#181818;--line:#3a3a3a;
-  --red:#d92b22;--red-dark:#a91d16;--red-soft:#ff6a60;
-  --white:#f0f0f0;--silver:#adadad;
+  --graphite:#1c1c1c;--panel:#fff;--field:#f2f2f5;--line:#dcdce3;
+  --red:#e0241b;--red-dark:#b0160f;--yellow:#ffd53d;
+  --white:#fff;--ink:#1c1c1c;--muted:#5d5d68;
   --cut:14px;
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark;background:var(--graphite)}
+html{color-scheme:light;background:#110407}
 body{
   min-height:100dvh;font:400 15px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color:var(--white);overflow-x:hidden;
+  color:var(--white);overflow-x:hidden;isolation:isolate;
   padding:max(8px,env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom));
 }
 a{color:inherit;text-decoration:none}
@@ -36,39 +36,56 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--white);outline-offset:3px}
 svg{display:block}
 
+/* fundo "pista à noite": brilhos vermelhos, faixas diagonais e rastros de farol (só CSS; anima apenas transform e opacity) */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(90% 55% at 50% 0%,#d3141c 0%,#7c0912 42%,transparent 100%),linear-gradient(165deg,#3d050b 0%,#110407 55%,#2c0308 100%)}
+/* brilhos: o degradê radial já é suave, sem o custo de filter:blur */
+.bg i{position:absolute;width:110vmax;height:110vmax;border-radius:50%;will-change:transform}
+.bg i:nth-child(1){left:-62vmax;top:-48vmax;background:radial-gradient(closest-side,rgba(255,52,24,.95),rgba(255,32,24,.35) 50%,transparent);animation:f1 9s ease-in-out infinite alternate}
+.bg i:nth-child(2){right:-60vmax;bottom:-55vmax;background:radial-gradient(closest-side,rgba(255,20,52,.85),rgba(224,10,40,.3) 50%,transparent);animation:f2 11s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate3d(24vmax,16vmax,0) scale(1.15)}}
+@keyframes f2{to{transform:translate3d(-22vmax,-20vmax,0) scale(.85)}}
+/* faixas inclinadas e rastros de luz */
+.lanes{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;transform:rotate(-24deg)}
+.lanes::before,.lanes::after{content:"";position:absolute;left:0;right:0;background:linear-gradient(90deg,transparent 12%,rgba(255,45,35,.34) 50%,transparent 88%)}
+.lanes::before{top:39%;height:9vmax}
+.lanes::after{top:50%;height:2.5vmax}
+.lanes b{position:absolute;left:0;top:var(--y);width:var(--w);height:var(--h,2px);border-radius:9px;background:linear-gradient(90deg,transparent,var(--c,#ff3b30) 80%,#fff);box-shadow:0 0 14px 1px var(--c,#ff3b30);transform:translateX(var(--x));animation:trail var(--t) linear var(--d) infinite}
+@keyframes trail{from{transform:translateX(-60vmax)}to{transform:translateX(170vmax)}}
 .page{max-width:480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
 
 /* abertura */
 .brand{text-align:center;padding-top:22px}
-/* logo com sombra suave (cores originais), aproximando e afastando suavemente (no máximo 100% do tamanho, para não ampliar a imagem) */
-.relief{position:relative;width:min(340px,100%);margin:0 auto;animation:breathe 3.5s ease-in-out infinite alternate}
-.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 10px rgba(0,0,0,.6))}
+/* logo (cores originais) em placa grafite, aproximando e afastando suavemente (no máximo 100% do tamanho, para não ampliar a imagem) */
+.relief{position:relative;width:min(340px,100%);margin:0 auto;background:var(--graphite);border-radius:6px 28px 6px 28px;padding:22px 24px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 46px -4px rgba(255,59,48,.75),0 18px 40px -10px rgba(0,0,0,.65);animation:breathe 3.5s ease-in-out infinite alternate}
+.logo{display:block;width:100%;height:auto}
 @keyframes breathe{from{transform:scale(.9)}to{transform:scale(1)}}
-.road{height:2px;margin:18px 0 24px;background:linear-gradient(90deg,transparent,var(--silver) 30%,var(--red) 70%,transparent);transform-origin:left;animation:draw .9s .25s cubic-bezier(.16,1,.3,1) both}
+.road{height:2px;margin:18px 0 24px;background:linear-gradient(90deg,transparent,var(--white) 30%,var(--yellow) 70%,transparent);transform-origin:left;animation:draw .9s .25s cubic-bezier(.16,1,.3,1) both}
 @keyframes draw{from{transform:scaleX(0)}}
 h1{font-size:clamp(1.5rem,7vw,2rem);line-height:1.15;font-weight:800;font-style:italic;text-transform:uppercase;text-wrap:balance}
-h1 em{color:var(--red-soft);font-style:inherit}
-.lead{color:var(--silver);margin-top:10px;text-wrap:balance}
-.status{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;border-left:3px solid #35c46a;padding-left:10px}
-.status.off{border-color:#e8a33a}
+h1 em{color:var(--yellow);font-style:inherit}
+.lead{color:var(--white);font-weight:500;margin-top:10px;text-wrap:balance}
+.status{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;border-left:3px solid #6dff9e;padding-left:10px}
+.status.off{border-color:var(--yellow)}
 
 /* seletor Comprar / Vender / Trocar */
-.desk{background:var(--panel);border:1px solid var(--line);border-radius:6px 28px 6px 28px;overflow:hidden}
+.desk{background:var(--panel);color:var(--ink);box-shadow:0 18px 40px -12px rgba(0,0,0,.55);border-radius:6px 28px 6px 28px;overflow:hidden}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--field)}
-.tabs button{position:relative;background:none;border:0;padding:16px 4px 14px;cursor:pointer;font-weight:700;font-style:italic;text-transform:uppercase;font-size:.84rem;color:var(--silver);transition:color .2s,background .2s}
+.tabs button{position:relative;background:none;border:0;padding:16px 4px 14px;cursor:pointer;font-weight:700;font-style:italic;text-transform:uppercase;font-size:.84rem;color:var(--muted);transition:color .2s,background .2s}
 .tabs button::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;background:var(--red);transform:skewX(-35deg) scaleX(0);transition:transform .25s}
-.tabs button[aria-selected=true]{color:var(--white);background:var(--panel)}
+.tabs button[aria-selected=true]{color:var(--red);background:var(--panel)}
 .tabs button[aria-selected=true]::after{transform:skewX(-35deg) scaleX(1)}
+.desk :focus-visible{outline-color:var(--red)}
 .tabs button:focus-visible{outline-offset:-4px}
 .pane{padding:22px 18px 20px;animation:slide .3s ease both}
 @keyframes slide{from{opacity:0;transform:translateX(14px)}}
 .pane h2{font-size:1.05rem;font-weight:700}
-.pane>p{color:var(--silver);font-size:.84rem;margin:2px 0 18px}
+.pane>p{color:var(--muted);font-size:.84rem;margin:2px 0 18px}
 .field{display:block;margin-bottom:14px}
-.field span,legend{display:block;font-size:.72rem;font-weight:600;color:var(--silver);margin-bottom:6px}
+.field span,legend{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-bottom:6px}
 .field input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:16px;outline:0;transition:border-color .2s}
-.field input:focus{border-color:var(--red-soft)}
-.field input::placeholder{color:#858585}
+.field input:focus{border-color:var(--red)}
+.field input::placeholder{color:#6f6f7a}
 fieldset{border:0;margin-bottom:18px}
 .choice{display:flex;gap:22px}
 .choice label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0}
@@ -78,37 +95,37 @@ fieldset{border:0;margin-bottom:18px}
 .go:focus-visible{outline-offset:-5px}
 
 /* atalhos */
-.links h2{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:600;color:var(--silver);margin-bottom:14px}
-.links h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.links h2{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:600;color:var(--white);margin-bottom:14px}
+.links h2::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.45)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:128px;padding:16px 14px;background:var(--panel);border-bottom:3px solid var(--line);border-radius:4px 20px 4px 4px;transition:border-color .2s,transform .12s}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:128px;padding:16px 14px;background:var(--panel);color:var(--ink);box-shadow:0 12px 26px -12px rgba(0,0,0,.55);border-bottom:4px solid var(--yellow);border-radius:4px 20px 4px 4px;transition:border-color .2s,transform .12s}
 .tile:first-child:nth-last-child(odd){grid-column:1 / -1}
-.tile svg{width:26px;height:26px;color:var(--red-soft)}
+.tile svg{width:26px;height:26px;color:var(--red)}
 .tile .olx-logo{width:44px;color:var(--red)}
 .tile b{display:block;font-weight:700;font-size:.92rem}
-.tile small{display:block;color:var(--silver);font-size:.7rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.tile small{display:block;color:var(--muted);font-size:.7rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
 
 /* botões flutuantes de contato: o container é invisível e deixa os cliques passarem */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:10;pointer-events:none;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
 .dock div{max-width:480px;margin:0 auto;display:flex;gap:10px}
-.dock a,.dock button{pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.55);height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,background .2s}
-.dock a{flex:1;min-width:0;background:var(--white);color:var(--graphite);font-weight:700;font-size:.9rem}
-.dock button{width:50px;flex:none;background:var(--panel);border:1px solid var(--line)}
+.dock a,.dock button{pointer-events:auto;box-shadow:0 8px 20px rgba(0,0,0,.5);height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,background .2s}
+.dock a{flex:1;min-width:0;background:#25d366;color:#06301a;font-weight:700;font-size:.9rem}
+.dock button{width:50px;flex:none;background:var(--panel);color:var(--ink);border:0}
 .dock svg{width:21px;height:21px;flex:none}
 
-footer{text-align:center;color:var(--silver);font-size:.72rem}
+footer{text-align:center;color:var(--white);font-size:.72rem}
 @media (max-width:360px){.dock a svg{display:none}.dock a{font-size:.8rem}.dock div{gap:8px}}
 
 .go:active,.tile:active,.dock a:active,.dock button:active{transform:scale(.96)}
 @media (hover:hover){
-  .tabs button:hover{color:var(--white)}
+  .tabs button:hover{color:var(--red)}
   .go:hover{background:var(--red-dark)}
   .tile:hover{border-color:var(--red)}
-  .dock a:hover{background:#fff}
-  .dock button:hover{background:#303030}
+  .dock a:hover{background:#3ae57a}
+  .dock button:hover{background:#ffe9e7}
 }
 
-.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:20;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;padding:10px 18px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:20;background:var(--graphite);color:#fff;font-weight:600;font-size:.82rem;padding:10px 18px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (min-width:900px){
@@ -124,6 +141,17 @@ footer{text-align:center;color:var(--silver);font-size:.72rem}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <i></i><i></i>
+  <div class="lanes">
+    <b style="--y:28%;--w:34vmax;--h:3px;--c:#ff3b30;--t:3.2s;--d:-0.4s;--x:55vmax"></b>
+    <b style="--y:37%;--w:22vmax;--h:2px;--c:#dfe3ea;--t:4.6s;--d:-2.9s;--x:96vmax"></b>
+    <b style="--y:44%;--w:46vmax;--h:4px;--c:#ff2a1f;--t:2.7s;--d:-1.6s;--x:38vmax"></b>
+    <b style="--y:53%;--w:28vmax;--h:2px;--c:#ff7a45;--t:5.2s;--d:-0.9s;--x:108vmax"></b>
+    <b style="--y:60%;--w:38vmax;--h:3px;--c:#ff3b30;--t:3.8s;--d:-3.1s;--x:62vmax"></b>
+    <b style="--y:69%;--w:20vmax;--h:2px;--c:#dfe3ea;--t:4.1s;--d:-1.2s;--x:82vmax"></b>
+  </div>
+</div>
 
 <main class="page">
   <header class="brand">
@@ -132,7 +160,7 @@ footer{text-align:center;color:var(--silver);font-size:.72rem}
     </div>
     <div class="road" aria-hidden="true"></div>
     <h1>Hora de <em>renovar</em> o que você dirige</h1>
-    <p class="lead">Compre, venda ou troque. A conversa começa aqui e continua no WhatsApp.</p>
+    <p class="lead">Compra, venda ou troque. A conversa começa aqui e continua no WhatsApp.</p>
     <p class="status" id="status" hidden></p>
   </header>
 
