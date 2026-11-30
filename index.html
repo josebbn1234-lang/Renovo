@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Renovo Automóveis</title>
+<meta name="description" content="Renovo Automóveis: compre, venda ou troque seu carro. Atendimento direto pelo WhatsApp.">
+<meta name="theme-color" content="#1C1C1C">
+<meta property="og:title" content="Renovo Automóveis">
+<meta property="og:description" content="Compre, venda ou troque seu carro. Atendimento direto pelo WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1c'/%3E%3Cpath d='M8 22Q30 6 54 18' fill='none' stroke='%23eee' stroke-width='4' stroke-linecap='round'/%3E%3Ctext x='31' y='53' font-family='Arial' font-size='36' font-weight='900' font-style='italic' text-anchor='middle' fill='%23d92b22'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/logo-renovo.webp" as="image" type="image/webp">
+<link rel="preconnect" href="https://wa.me">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&display=swap">
+<style>
+/* ===== Identidade Renovo: grafite, vermelho e prata ===== */
+:root{
+  --graphite:#1c1c1c;--panel:#252525;--field:#181818;--line:#3a3a3a;
+  --red:#d92b22;--red-dark:#a91d16;--red-soft:#ff6a60;
+  --white:#f0f0f0;--silver:#adadad;
+  --cut:14px;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;background:var(--graphite)}
+body{
+  min-height:100dvh;font:400 15px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--white);overflow-x:hidden;
+  padding:max(8px,env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+svg{display:block}
+
+.page{max-width:480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+
+/* abertura */
+.brand{text-align:center;padding-top:22px}
+.logo{display:block;width:min(340px,100%);height:auto;margin:0 auto;animation:arrive .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes arrive{from{opacity:0;transform:translateX(-48px) skewX(-8deg)}}
+.road{height:2px;margin:18px 0 24px;background:linear-gradient(90deg,transparent,var(--silver) 30%,var(--red) 70%,transparent);transform-origin:left;animation:draw .9s .25s cubic-bezier(.16,1,.3,1) both}
+@keyframes draw{from{transform:scaleX(0)}}
+h1{font-size:clamp(1.5rem,7vw,2rem);line-height:1.15;font-weight:800;font-style:italic;text-transform:uppercase;text-wrap:balance}
+h1 em{color:var(--red-soft);font-style:inherit}
+.lead{color:var(--silver);margin-top:10px;text-wrap:balance}
+.status{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;border-left:3px solid #35c46a;padding-left:10px}
+.status.off{border-color:#e8a33a}
+
+/* seletor Comprar / Vender / Trocar */
+.desk{background:var(--panel);border:1px solid var(--line);border-radius:6px 28px 6px 28px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--field)}
+.tabs button{position:relative;background:none;border:0;padding:16px 4px 14px;cursor:pointer;font-weight:700;font-style:italic;text-transform:uppercase;font-size:.84rem;color:var(--silver);transition:color .2s,background .2s}
+.tabs button::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;background:var(--red);transform:skewX(-35deg) scaleX(0);transition:transform .25s}
+.tabs button[aria-selected=true]{color:var(--white);background:var(--panel)}
+.tabs button[aria-selected=true]::after{transform:skewX(-35deg) scaleX(1)}
+.tabs button:focus-visible{outline-offset:-4px}
+.pane{padding:22px 18px 20px;animation:slide .3s ease both}
+@keyframes slide{from{opacity:0;transform:translateX(14px)}}
+.pane h2{font-size:1.05rem;font-weight:700}
+.pane>p{color:var(--silver);font-size:.84rem;margin:2px 0 18px}
+.field{display:block;margin-bottom:14px}
+.field span,legend{display:block;font-size:.72rem;font-weight:600;color:var(--silver);margin-bottom:6px}
+.field input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:16px;outline:0;transition:border-color .2s}
+.field input:focus{border-color:var(--red-soft)}
+.field input::placeholder{color:#858585}
+fieldset{border:0;margin-bottom:18px}
+.choice{display:flex;gap:22px}
+.choice label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0}
+.choice input{width:18px;height:18px;accent-color:var(--red)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding:15px 22px;background:var(--red);color:#fff;font-weight:700;font-style:italic;text-transform:uppercase;font-size:.88rem;
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);transition:background .2s,transform .12s}
+.go:focus-visible{outline-offset:-5px}
+
+/* atalhos */
+.links h2{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:600;color:var(--silver);margin-bottom:14px}
+.links h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:128px;padding:16px 14px;background:var(--panel);border-bottom:3px solid var(--line);border-radius:4px 20px 4px 4px;transition:border-color .2s,transform .12s}
+.tile:first-child:nth-last-child(odd){grid-column:1 / -1}
+.tile svg{width:26px;height:26px;color:var(--red-soft)}
+.tile b{display:block;font-weight:700;font-size:.92rem}
+.tile small{display:block;color:var(--silver);font-size:.7rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+
+/* barra fixa de contato */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(24,24,24,.96);border-top:1px solid var(--line);padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+.dock div{max-width:480px;margin:0 auto;display:flex;gap:10px}
+.dock a,.dock button{height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,background .2s}
+.dock a{flex:1;min-width:0;background:var(--white);color:var(--graphite);font-weight:700;font-size:.9rem}
+.dock button{width:50px;flex:none;background:var(--panel);border:1px solid var(--line)}
+.dock svg{width:21px;height:21px;flex:none}
+
+footer{text-align:center;color:var(--silver);font-size:.72rem}
+@media (max-width:360px){.dock a svg{display:none}.dock a{font-size:.8rem}.dock div{gap:8px}}
+
+.go:active,.tile:active,.dock a:active,.dock button:active{transform:scale(.96)}
+@media (hover:hover){
+  .tabs button:hover{color:var(--white)}
+  .go:hover{background:var(--red-dark)}
+  .tile:hover{border-color:var(--red)}
+  .dock a:hover{background:#fff}
+  .dock button:hover{background:#303030}
+}
+
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:20;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;padding:10px 18px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:900px){
+  .page{max-width:960px;grid-template-columns:minmax(0,1fr) 440px;column-gap:64px;align-content:center;padding-top:40px}
+  .brand{text-align:left;grid-column:1;padding-top:0}
+  .logo{width:100%;max-width:440px;margin:0}
+  .road{margin:22px 0 28px}
+  .desk{grid-column:2;grid-row:1 / span 2;align-self:start}
+  .links{grid-column:1}
+  footer{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="page">
+  <header class="brand">
+    <img class="logo" src="assets/logo-renovo.webp" alt="Renovo Automóveis" width="763" height="235" fetchpriority="high">
+    <div class="road" aria-hidden="true"></div>
+    <h1>Hora de <em>renovar</em> o que você dirige</h1>
+    <p class="lead">Compre, venda ou troque. A conversa começa aqui e continua no WhatsApp.</p>
+    <p class="status" id="status" hidden></p>
+  </header>
+
+  <section class="desk" aria-label="Como podemos ajudar">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="t-comprar" aria-controls="p-comprar" aria-selected="true">Comprar</button>
+      <button type="button" role="tab" id="t-vender" aria-controls="p-vender" aria-selected="false" tabindex="-1">Vender</button>
+      <button type="button" role="tab" id="t-trocar" aria-controls="p-trocar" aria-selected="false" tabindex="-1">Trocar</button>
+    </div>
+
+    <form class="pane" id="p-comprar" role="tabpanel" aria-labelledby="t-comprar">
+      <h2>Qual carro você procura?</h2>
+      <p>Preencha o que souber. Nada aqui é obrigatório.</p>
+      <label class="field"><span>Seu nome</span><input name="nome" autocomplete="given-name" placeholder="Ex.: Mariana"></label>
+      <label class="field"><span>Modelo ou faixa de preço</span><input name="carro" placeholder="Ex.: sedã até 90 mil"></label>
+      <fieldset>
+        <legend>Vai dar um carro na troca?</legend>
+        <div class="choice">
+          <label><input type="radio" name="troca" value="Sim"> Sim</label>
+          <label><input type="radio" name="troca" value="Não" checked> Não</label>
+        </div>
+      </fieldset>
+      <a class="go" href="#" target="_blank" rel="noopener">Pedir opções <span aria-hidden="true">→</span></a>
+    </form>
+
+    <form class="pane" id="p-vender" role="tabpanel" aria-labelledby="t-vender" hidden>
+      <h2>Quer vender seu carro?</h2>
+      <p>Conte qual é e peça uma avaliação.</p>
+      <label class="field"><span>Seu nome</span><input name="nome" autocomplete="given-name" placeholder="Ex.: Mariana"></label>
+      <label class="field"><span>Modelo e ano</span><input name="carro" placeholder="Ex.: Corolla 2020"></label>
+      <label class="field"><span>Quilometragem</span><input name="km" inputmode="numeric" placeholder="Ex.: 45.000"></label>
+      <a class="go" href="#" target="_blank" rel="noopener">Pedir avaliação <span aria-hidden="true">→</span></a>
+    </form>
+
+    <form class="pane" id="p-trocar" role="tabpanel" aria-labelledby="t-trocar" hidden>
+      <h2>Vamos trocar de carro?</h2>
+      <p>Diga o que você tem e o que gostaria de ter.</p>
+      <label class="field"><span>Seu nome</span><input name="nome" autocomplete="given-name" placeholder="Ex.: Mariana"></label>
+      <label class="field"><span>Carro atual (modelo e ano)</span><input name="atual" placeholder="Ex.: Argo 2019"></label>
+      <label class="field"><span>Carro desejado</span><input name="carro" placeholder="Ex.: um SUV automático"></label>
+      <a class="go" href="#" target="_blank" rel="noopener">Consultar troca <span aria-hidden="true">→</span></a>
+    </form>
+  </section>
+
+  <nav class="links" aria-label="Nossos canais">
+    <h2>Encontre a gente</h2>
+    <div class="grid">
+      <a class="tile" data-link="instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <span><b>Instagram</b><small>@renovoautomoveisoficial</small></span>
+      </a>
+      <a class="tile" data-link="olx" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>
+        <span><b>OLX</b><small>Nossos anúncios</small></span>
+      </a>
+      <a class="tile" data-link="mapa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span><b>Como chegar</b><small>Shopping do Automóvel · Loja 06</small></span>
+      </a>
+    </div>
+  </nav>
+
+  <footer>© <span id="year"></span> Renovo Automóveis</footer>
+</main>
+
+<div class="dock">
+  <div>
+    <a id="whats" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      Chamar no WhatsApp
+    </a>
+    <button type="button" id="vcard" aria-label="Salvar contato" title="Salvar contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button>
+    <button type="button" id="share" aria-label="Compartilhar" title="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+/* Ao alterar, atualize também os textos <small> dos blocos "Encontre a gente". */
+const CFG = {
+  whatsapp: "5583988973225",               // DDI + DDD + número
+  telefone: "+55 83 98897-3225",
+  endereco: "Shopping do Automóvel, Loja 06",
+  instagram: "https://www.instagram.com/renovoautomoveisoficial",
+  olx: "https://www.olx.com.br/perfil/jk-veiculos-16b65627",
+  mapa: "https://maps.app.goo.gl/oaShWYFe26z4DcuC7",
+  // Selo "Aberto agora". Deixe null para esconder.
+  // Formato: dia da semana (0=dom … 6=sáb) → [abre, fecha] em horas.
+  horario: null // ex.: {1:[8,18],2:[8,18],3:[8,18],4:[8,18],5:[8,18],6:[8,13]}
+};
+/* ======================== */
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const wa = msg => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+let toastTimer;
+function toast(text) {
+  const el = $("#toast");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+$("#year").textContent = new Date().getFullYear();
+$$("[data-link]").forEach(a => a.href = CFG[a.dataset.link]);
+$("#whats").href = wa("Oi, Renovo! Quero falar com um consultor.");
+
+if (CFG.horario) {
+  const now = new Date(), today = CFG.horario[now.getDay()];
+  const hour = now.getHours() + now.getMinutes() / 60;
+  const open = !!today && hour >= today[0] && hour < today[1];
+  const el = $("#status");
+  el.hidden = false;
+  el.classList.toggle("off", !open);
+  el.textContent = open ? `Aberto agora, até ${today[1]}h` : "Fechado agora. Deixe sua mensagem no WhatsApp";
+}
+
+/* abas */
+const tabs = $$("[role=tab]");
+function select(tab) {
+  tabs.forEach(t => {
+    const active = t === tab;
+    t.setAttribute("aria-selected", active);
+    t.tabIndex = active ? 0 : -1;
+    $("#" + t.getAttribute("aria-controls")).hidden = !active;
+  });
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => select(tab));
+  tab.addEventListener("keydown", e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    select(next);
+    next.focus();
+  });
+});
+
+/* mensagem de cada formulário */
+const messages = {
+  "p-comprar": d => ["Quero comprar um carro.", `• Procuro: ${d.carro || "quero sugestões"}`, `• Carro na troca: ${d.troca}`],
+  "p-vender": d => ["Quero vender meu carro e pedir uma avaliação.", d.carro && `• Carro: ${d.carro}`, d.km && `• Quilometragem: ${d.km}`],
+  "p-trocar": d => ["Quero trocar de carro.", d.atual && `• Carro atual: ${d.atual}`, d.carro && `• Carro desejado: ${d.carro}`]
+};
+
+function build(form) {
+  const d = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+  const [intent, ...details] = messages[form.id](d);
+  const hello = `Oi, Renovo! ${d.nome ? `Sou ${d.nome}. ` : ""}${intent}`;
+  $(".go", form).href = wa([hello, ...details].filter(Boolean).join("\n"));
+}
+
+const forms = $$("form.pane");
+const names = $$("input[name=nome]");
+
+/* lembra o nome da pessoa neste aparelho */
+try { const saved = localStorage.getItem("renovo_nome"); if (saved) names.forEach(n => n.value = saved); } catch {}
+
+forms.forEach(form => {
+  form.addEventListener("input", e => {
+    if (e.target.name === "nome") {
+      names.forEach(n => n.value = e.target.value);
+      try { localStorage.setItem("renovo_nome", e.target.value.trim()); } catch {}
+      forms.forEach(build);
+    } else build(form);
+  });
+  form.addEventListener("change", () => build(form));
+  form.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); build(form); $(".go", form).click(); }
+  });
+  form.addEventListener("submit", e => e.preventDefault());
+  build(form);
+});
+
+/* compartilhar */
+$("#share").addEventListener("click", async () => {
+  const data = { title: "Renovo Automóveis", text: "Conheça a Renovo Automóveis", url: location.href };
+  try {
+    if (navigator.share) return await navigator.share(data);
+    await navigator.clipboard.writeText(location.href);
+    toast("Link copiado");
+  } catch (err) {
+    if (err.name !== "AbortError") toast("Não foi possível compartilhar");
+  }
+});
+
+/* salvar contato (vCard) */
+$("#vcard").addEventListener("click", () => {
+  const card = ["BEGIN:VCARD", "VERSION:3.0", "FN:Renovo Automóveis", "ORG:Renovo Automóveis",
+    `TEL;TYPE=CELL:${CFG.telefone}`, `ADR;TYPE=WORK:;;${CFG.endereco.replace(/,/g, "\\,")};;;;Brasil`,
+    `URL:${location.href}`, "END:VCARD"].join("\r\n");
+  const url = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
+  Object.assign(document.createElement("a"), { href: url, download: "Renovo-Automoveis.vcf" }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Contato pronto para salvar");
+});
+</script>
+</body>
+</html>
