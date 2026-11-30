@@ -87,10 +87,10 @@ fieldset{border:0;margin-bottom:18px}
 .tile b{display:block;font-weight:700;font-size:.92rem}
 .tile small{display:block;color:var(--silver);font-size:.7rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
 
-/* barra fixa de contato */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(24,24,24,.96);border-top:1px solid var(--line);padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+/* botões flutuantes de contato: o container é invisível e deixa os cliques passarem */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;pointer-events:none;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
 .dock div{max-width:480px;margin:0 auto;display:flex;gap:10px}
-.dock a,.dock button{height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,background .2s}
+.dock a,.dock button{pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.55);height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,background .2s}
 .dock a{flex:1;min-width:0;background:var(--white);color:var(--graphite);font-weight:700;font-size:.9rem}
 .dock button{width:50px;flex:none;background:var(--panel);border:1px solid var(--line)}
 .dock svg{width:21px;height:21px;flex:none}
